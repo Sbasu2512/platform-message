@@ -1,4 +1,4 @@
-import { FunctionReturns } from "../types.js";
+import { FunctionReturns } from '../types.js';
 
 export class TimestampUtil {
   /**
@@ -13,9 +13,9 @@ export class TimestampUtil {
    */
   static toISOString(epochMs: bigint | number): FunctionReturns {
     return {
-        success: true,
-        data: new Date(Number(epochMs)).toISOString(),
-    }
+      success: true,
+      data: new Date(Number(epochMs)).toISOString(),
+    };
   }
 
   /**
@@ -28,7 +28,7 @@ export class TimestampUtil {
       return {
         success: false,
         error: 'INVALID_TIMESTAMP',
-      }
+      };
     }
 
     return {

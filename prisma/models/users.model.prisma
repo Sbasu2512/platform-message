@@ -1,7 +1,10 @@
 model User {
-  id        String   @id @default(uuid()) @db.Uuid
-  username  String   @unique @db.VarChar(32)
+  id          String @id @default(uuid()) @db.Uuid
+  username    String @unique @db.VarChar(30)
+  displayName String @db.VarChar(50)
 
-  createdAt BigInt @default(0)
-  updatedAt BigInt @default(0)
+  createdAt   BigInt
+  updatedAt   BigInt
+  lastLogin   BigInt?
+  isActive Boolean @default(false)
 }

@@ -2,10 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 
-const yamlContent = readFileSync(
-  new URL('../../strings/en-US.yaml', import.meta.url),
-  'utf8',
-);
+const yamlContent = readFileSync(new URL('../../strings/en-US.yaml', import.meta.url), 'utf8');
 
 const messages = parse(yamlContent) as Record<string, string>;
 

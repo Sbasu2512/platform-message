@@ -1,13 +1,6 @@
-import {
-  Controller,
-  Get,
-} from '@nestjs/common';
+import { Controller, Get } from '@nestjs/common';
 
-import {
-  ApiOperation,
-  ApiResponse,
-  ApiTags,
-} from '@nestjs/swagger';
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { APIResponse } from '../common/types.js';
@@ -18,7 +11,10 @@ import { StringUtil } from '../common/utils/string.util.js';
 // Establishes route prefix
 @Controller('health')
 export class HealthController {
-  constructor(private readonly prisma: PrismaService, private readonly strings: StringUtil) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly strings: StringUtil,
+  ) {}
 
   @Get('live')
   // documents what the endpoint does --> These belong to swagger
@@ -52,7 +48,7 @@ export class HealthController {
     status: 503,
     description: 'Database is unavailable.',
   })
-  async getReadiness(): Promise<APIResponse>  {
+  async getReadiness(): Promise<APIResponse> {
     try {
       await this.prisma.$queryRaw`SELECT 1`;
 
@@ -72,7 +68,7 @@ export class HealthController {
         data: StringUtil.get('DATABASE_NOT_CONNECTED'),
         timestamp: new Date().toISOString(),
         service: 'platform-message-api-health',
-      }
+      };
     }
   }
 }

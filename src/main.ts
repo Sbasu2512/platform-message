@@ -1,9 +1,5 @@
-
 import { NestFactory } from '@nestjs/core';
-import {
-  DocumentBuilder,
-  SwaggerModule,
-} from '@nestjs/swagger';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 import { AppModule } from './app.module.js';
 
@@ -15,16 +11,11 @@ async function bootstrap() {
   if (process.env.NODE_ENV === 'development') {
     const swaggerConfig = new DocumentBuilder()
       .setTitle('Platform Message API')
-      .setDescription(
-        'API documentation for the Platform Message application.',
-      )
+      .setDescription('API documentation for the Platform Message application.')
       .setVersion('1.0')
       .build();
 
-    const swaggerDocument = SwaggerModule.createDocument(
-      app,
-      swaggerConfig,
-    );
+    const swaggerDocument = SwaggerModule.createDocument(app, swaggerConfig);
 
     SwaggerModule.setup('docs', app, swaggerDocument);
   }
