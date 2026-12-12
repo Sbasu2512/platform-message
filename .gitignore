@@ -1,0 +1,32 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Generated Prisma client
+/src/generated/prisma/
+
+# Database files
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Python
+__pycache__/
+
+# Documentation (if intentionally excluded)
+/docs/
+
+# AI coding tools
+.agents/
+.claude/
+.windsurf/

@@ -1,0 +1,6 @@
+INVALID_TIMESTAMP: "The supplied timestamp is invalid."
+INVALID_REQUEST: "The request is invalid."
+RESOURCE_NOT_FOUND: "The requested resource could not be found."
+INTERNAL_SERVER_ERROR: "An unexpected error occurred."
+USER_CREATED: "User account created successfully."
+DATABASE_NOT_CONNECTED: "Database connection failed."
