@@ -1,7 +1,7 @@
 import type { Response } from 'express';
 import type { APIResponse, ErrorCode, FunctionReturns } from './types.js';
 
-const ERROR_STATUS: Record<ErrorCode, number> = {
+export const ERROR_STATUS: Record<ErrorCode, number> = {
   INVALID_USERNAME: 400,
   INVALID_BUNDLE: 400,
   INVALID_REGISTRATION_TOKEN: 403,

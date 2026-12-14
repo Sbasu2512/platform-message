@@ -1,3 +1,4 @@
+import { StringUtil } from '../../common/utils/string.util.js';
 import { Transform, Type } from 'class-transformer';
 import {
   IsIn,
@@ -53,7 +54,7 @@ export class SignedProofDto {
   /** UTC time in the form the API sends, for example 2026-12-14T08:12:00.000Z. */
   @IsString()
   @Matches(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/, {
-    message: 'expires must be an ISO 8601 UTC time like 2026-12-14T08:12:00.000Z',
+    message: StringUtil.get('EXPIRES_FORMAT'),
   })
   expires: string;
 
