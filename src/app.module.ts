@@ -6,6 +6,7 @@ import { AppService } from './app.service.js';
 import { DeviceModule } from './device/device.module.js';
 import { HealthModule } from './health/health.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { VerificationModule } from './verification/verification.module.js';
 import { UserModule } from './user/user.module.js';
 
 @Module({
@@ -17,6 +18,7 @@ import { UserModule } from './user/user.module.js';
     HealthModule,
     UserModule,
     DeviceModule,
+    VerificationModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,0 +1,10 @@
+// A pending reverse-OTP check: the user must SMS this code, from their own phone, to our verification number.
+// Only a hash of the code is stored. One pending challenge per user.
+model VerificationChallenge {
+  id        String @id @default(uuid()) @db.Uuid
+  userId    String @unique @db.Uuid
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash  String @unique @db.VarChar(64)
+  createdAt BigInt
+  expiresAt BigInt
+}

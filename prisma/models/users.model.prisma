@@ -19,5 +19,6 @@ model User {
   registrationTokenHash      String? @db.VarChar(64)
   registrationTokenExpiresAt BigInt?
 
-  devices Device[]
+  devices               Device[]
+  verificationChallenge VerificationChallenge?
 }
