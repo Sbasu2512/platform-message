@@ -1,4 +1,5 @@
 import type { User } from '../generated/prisma/client.js';
+import { TimestampUtil } from '../common/utils/timestamp.util.js';
 
 export interface UserResponse {
   id: string;
@@ -14,9 +15,8 @@ export interface UserResponse {
   lastLogin: string | null;
 }
 
-const iso = (epochMs: bigint): string => new Date(Number(epochMs)).toISOString();
-const isoOrNull = (epochMs: bigint | null): string | null =>
-  epochMs === null ? null : iso(epochMs);
+const iso = TimestampUtil.iso;
+const isoOrNull = TimestampUtil.isoOrNull;
 
 /**
  * The database stores times as BigInt epoch milliseconds, which JSON cannot carry

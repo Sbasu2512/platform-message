@@ -45,7 +45,8 @@ const phoneDto = (id: Id, token = TOKEN): RegisterDeviceDto => ({
   bundle: bundle(id),
   registrationToken: token,
 });
-const inFive = () => Date.now() + 5 * 60_000;
+const at = (ms: number) => new Date(ms).toISOString();
+const inFive = () => at(Date.now() + 5 * 60_000);
 
 // ---- a tiny in-memory stand-in for the two tables ----------------------------------------------
 function fakePrisma() {
@@ -191,7 +192,7 @@ describe('DeviceService', () => {
     phone: Id,
     desktop: Id,
     over: Partial<RegisterDeviceDto> = {},
-    expires = inFive(),
+    expires: string = inFive(),
   ): RegisterDeviceDto => ({
     kind: 'DESKTOP',
     name: 'Fedora PC',
@@ -223,13 +224,14 @@ describe('DeviceService', () => {
     ).toBe('INVALID_LINK_PROOF');
     // expired or too far in the future
     expect(
-      (await service.registerDevice(USER, desktopDto(phone, other, {}, Date.now() - 1000))).code,
+      (await service.registerDevice(USER, desktopDto(phone, other, {}, at(Date.now() - 1000))))
+        .code,
     ).toBe('INVALID_LINK_PROOF');
     expect(
       (
         await service.registerDevice(
           USER,
-          desktopDto(phone, other, {}, Date.now() + MAX_PROOF_LIFETIME_MS + 60_000),
+          desktopDto(phone, other, {}, at(Date.now() + MAX_PROOF_LIFETIME_MS + 60_000)),
         )
       ).code,
     ).toBe('INVALID_LINK_PROOF');
@@ -273,7 +275,7 @@ describe('DeviceService', () => {
     const d2 = identity();
     const row1 = (await service.registerDevice(USER, desktopDto(phone, d1))).data;
     const row2 = (await service.registerDevice(USER, desktopDto(phone, d2))).data;
-    const proof = (signer: Id, deviceId: string, expires = inFive()) => ({
+    const proof = (signer: Id, deviceId: string, expires: string = inFive()) => ({
       expires,
       sig: signer.sign(revokeText(USER, deviceId, expires)),
     });
@@ -282,7 +284,7 @@ describe('DeviceService', () => {
       'INVALID_SIGNATURE',
     ); // a stranger
     expect(
-      (await service.revokeDevice(USER, row1.id, proof(phone, row1.id, Date.now() - 1))).code,
+      (await service.revokeDevice(USER, row1.id, proof(phone, row1.id, at(Date.now() - 1)))).code,
     ).toBe('INVALID_SIGNATURE'); // expired
     expect((await service.revokeDevice(USER, row1.id, proof(phone, row2.id))).code).toBe(
       'INVALID_SIGNATURE',

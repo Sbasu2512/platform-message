@@ -1,7 +1,7 @@
 import type { Device } from '../generated/prisma/client.js';
+import { TimestampUtil } from '../common/utils/timestamp.util.js';
 
-const iso = (epochMs: bigint | null): string | null =>
-  epochMs === null ? null : new Date(Number(epochMs)).toISOString();
+const iso = TimestampUtil.isoOrNull;
 
 export function toDeviceResponse(device: Device) {
   return {

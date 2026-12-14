@@ -1,7 +1,6 @@
 import { Transform, Type } from 'class-transformer';
 import {
   IsIn,
-  IsInt,
   IsNotEmpty,
   IsOptional,
   IsString,
@@ -51,8 +50,12 @@ export class BundleDto {
 
 /** A phone's signed approval of a desktop: Ed25519 over `pb/link/v1|userId|desktopSignPub|expires`. */
 export class SignedProofDto {
-  @IsInt()
-  expires: number;
+  /** UTC time in the form the API sends, for example 2026-12-14T08:12:00.000Z. */
+  @IsString()
+  @Matches(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/, {
+    message: 'expires must be an ISO 8601 UTC time like 2026-12-14T08:12:00.000Z',
+  })
+  expires: string;
 
   @IsString()
   @Matches(SIGNATURE)

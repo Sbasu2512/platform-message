@@ -6,6 +6,7 @@ import { failureOf } from '../common/api-response.js';
 import type { ErrorCode, FunctionReturns } from '../common/types.js';
 import { decodeBase64, verifyEd25519 } from '../common/utils/ed25519.util.js';
 import { StringUtil } from '../common/utils/string.util.js';
+import { TimestampUtil } from '../common/utils/timestamp.util.js';
 import { UsernameUtil } from '../common/utils/username.util.js';
 import { hashToken } from '../user/users.service.js';
 import type { BundleDto, RegisterDeviceDto, SignedProofDto } from './dto/device.dto.js';
@@ -20,9 +21,9 @@ const failure = (code: ErrorCode): FunctionReturns => failureOf(code, StringUtil
 // The texts the apps sign. They name the user, the key and the expiry, so a signature cannot be reused elsewhere.
 export const bundleText = (b: BundleDto): string =>
   `pb/bundle/v1|${b.phoneId}|${b.signPub}|${b.boxPub}|${b.prekey.id}|${b.prekey.pub}`;
-export const linkText = (userId: string, desktopSignPub: string, expires: number): string =>
+export const linkText = (userId: string, desktopSignPub: string, expires: string): string =>
   `pb/link/v1|${userId}|${desktopSignPub}|${expires}`;
-export const revokeText = (userId: string, deviceId: string, expires: number): string =>
+export const revokeText = (userId: string, deviceId: string, expires: string): string =>
   `pb/revoke/v1|${userId}|${deviceId}|${expires}`;
 
 function validBundle(b: BundleDto): boolean {
@@ -35,8 +36,11 @@ function validBundle(b: BundleDto): boolean {
   );
 }
 
-const freshExpiry = (expires: number, now: number): boolean =>
-  expires > now && expires <= now + MAX_PROOF_LIFETIME_MS;
+/** `expires` arrives as an ISO UTC string; the database and the arithmetic use epoch milliseconds. */
+const freshExpiry = (expires: string, now: number): boolean => {
+  const epoch = TimestampUtil.parseIso(expires);
+  return epoch !== null && epoch > now && epoch <= now + MAX_PROOF_LIFETIME_MS;
+};
 
 function tokenMatches(
   token: string,

@@ -1,25 +1,25 @@
-INVALID_TIMESTAMP: "The supplied timestamp is invalid."
-INVALID_REQUEST: "The request is invalid."
-RESOURCE_NOT_FOUND: "The requested resource could not be found."
-INTERNAL_SERVER_ERROR: "An unexpected error occurred."
-USER_CREATED: "User account created successfully."
-DATABASE_NOT_CONNECTED: "Database connection failed."
-USERNAME_TAKEN: "The username is already taken."
-USER_NOT_FOUND: "The specified user could not be found"
-INVALID_USERNAME: "The supplied username is invalid."
-DATABASE_CONNECTED: "Database connection is healthy."
-USER_UPDATED: "User updated successfully."
-USERNAME_AVAILABLE: "The username is available."
-INVALID_BUNDLE: "The device key bundle is invalid or its signature does not match."
-INVALID_REGISTRATION_TOKEN: "The registration token is invalid or has expired."
-PHONE_ALREADY_REGISTERED: "This user already has an active phone."
-PHONE_REQUIRED: "A desktop can only be linked to a user who has an active phone."
-DEVICE_ALREADY_REGISTERED: "A device with this key is already registered."
-DEVICE_NOT_FOUND: "The specified device could not be found."
-DEVICE_LIMIT_REACHED: "The maximum number of linked desktops has been reached."
+INVALID_TIMESTAMP: 'The supplied timestamp is invalid.'
+INVALID_REQUEST: 'The request is invalid.'
+RESOURCE_NOT_FOUND: 'The requested resource could not be found.'
+INTERNAL_SERVER_ERROR: 'An unexpected error occurred.'
+USER_CREATED: 'User account created successfully.'
+DATABASE_NOT_CONNECTED: 'Database connection failed.'
+USERNAME_TAKEN: 'The username is already taken.'
+USER_NOT_FOUND: 'The specified user could not be found'
+INVALID_USERNAME: 'The supplied username is invalid.'
+DATABASE_CONNECTED: 'Database connection is healthy.'
+USER_UPDATED: 'User updated successfully.'
+USERNAME_AVAILABLE: 'The username is available.'
+INVALID_BUNDLE: 'The device key bundle is invalid or its signature does not match.'
+INVALID_REGISTRATION_TOKEN: 'The registration token is invalid or has expired.'
+PHONE_ALREADY_REGISTERED: 'This user already has an active phone.'
+PHONE_REQUIRED: 'A desktop can only be linked to a user who has an active phone.'
+DEVICE_ALREADY_REGISTERED: 'A device with this key is already registered.'
+DEVICE_NOT_FOUND: 'The specified device could not be found.'
+DEVICE_LIMIT_REACHED: 'The maximum number of linked desktops has been reached.'
 INVALID_LINK_PROOF: "The phone's approval for this desktop is missing, expired or invalid."
-INVALID_SIGNATURE: "The signature is missing, expired or invalid."
-VERIFICATION_NOT_CONFIGURED: "Phone verification is not configured on this server."
-ALREADY_VERIFIED: "This user is already verified."
-VERIFICATION_FAILED: "The verification message was not accepted."
-UNAUTHORIZED_WEBHOOK: "The webhook secret is missing or wrong."
+INVALID_SIGNATURE: 'The signature is missing, expired or invalid.'
+VERIFICATION_NOT_CONFIGURED: 'Phone verification is not configured on this server.'
+ALREADY_VERIFIED: 'This user is already verified.'
+VERIFICATION_FAILED: 'The verification message was not accepted.'
+UNAUTHORIZED_WEBHOOK: 'The webhook secret is missing or wrong.'

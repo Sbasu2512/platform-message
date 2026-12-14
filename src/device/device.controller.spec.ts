@@ -100,9 +100,20 @@ describe('DeviceController (HTTP, service mocked)', () => {
       (
         await request(app.getHttpServer())
           .delete(url)
-          .send({ expires: Date.now() + 1000, sig })
+          .send({ expires: new Date(Date.now() + 1000).toISOString(), sig })
       ).status,
     ).toBe(403);
     expect((await request(app.getHttpServer()).delete(url).send({ sig })).status).toBe(400);
+    // epoch numbers and loosely written dates are no longer accepted, only the exact UTC form
+    for (const expires of [
+      Date.now() + 1000,
+      '2026-12-14',
+      '2026-12-14T08:12:00+05:30',
+      '2026-12-14T08:12:00Z',
+    ]) {
+      expect((await request(app.getHttpServer()).delete(url).send({ expires, sig })).status).toBe(
+        400,
+      );
+    }
   });
 });
