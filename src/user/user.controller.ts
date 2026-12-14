@@ -1,25 +1,15 @@
 import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Res } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
-import type { APIResponse, ErrorCode, FunctionReturns } from '../common/types.js';
+import { reply as replyWith } from '../common/api-response.js';
+import type { APIResponse, FunctionReturns } from '../common/types.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { UserService } from './users.service.js';
 
 const SERVICE = 'platform-message-api-user';
-const ERROR_STATUS: Record<ErrorCode, number> = {
-  INVALID_USERNAME: 400,
-  USERNAME_TAKEN: 409,
-  USER_NOT_FOUND: 404,
-  INTERNAL_SERVER_ERROR: 500,
-};
-
-/** Wraps a service result in the common envelope and sets the real HTTP status, not only the body field. */
-function reply(res: Response, result: FunctionReturns, okStatus = 200): APIResponse {
-  const status = result.success ? okStatus : ERROR_STATUS[result.code ?? 'INTERNAL_SERVER_ERROR'];
-  res.status(status);
-  return { ...result, status_code: status, service: SERVICE, timestamp: new Date().toISOString() };
-}
+const reply = (res: Response, result: FunctionReturns, okStatus = 200) =>
+  replyWith(res, SERVICE, result, okStatus);
 
 @ApiTags('User')
 @Controller('user')

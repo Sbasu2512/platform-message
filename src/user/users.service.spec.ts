@@ -1,5 +1,5 @@
 import { Prisma } from '../generated/prisma/client.js';
-import { UserService } from './users.service.js';
+import { REGISTRATION_TOKEN_TTL_MS, UserService, hashToken } from './users.service.js';
 import { toUserResponse } from './user.serializer.js';
 
 const row = (over = {}) => ({
@@ -10,6 +10,10 @@ const row = (over = {}) => ({
   updatedAt: 1_700_000_000_000n,
   lastLogin: null,
   isActive: false,
+  isVerified: false,
+  verifiedAt: null,
+  registrationTokenHash: null,
+  registrationTokenExpiresAt: null,
   ...over,
 });
 const knownError = (code: string) =>
@@ -69,6 +73,14 @@ describe('UserService', () => {
     expect(data).toMatchObject({ username: 'anna.k', displayName: 'Anna K', lastLogin: null });
     expect(typeof data.createdAt).toBe('bigint');
     expect(result.data.username).toBe('anna.k');
+    // a one-time registration token is returned once; only its hash is stored, with an expiry
+    expect(result.data.registrationToken).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    expect(data.registrationTokenHash).toBe(hashToken(result.data.registrationToken));
+    expect(data.registrationTokenHash).not.toContain(result.data.registrationToken);
+    expect(data.registrationTokenExpiresAt - data.createdAt).toBe(
+      BigInt(REGISTRATION_TOKEN_TTL_MS),
+    );
+    expect(result.data).not.toHaveProperty('registrationTokenHash');
   });
 
   it('rejects invalid usernames without touching the database', async () => {
@@ -133,5 +145,23 @@ describe('UserService', () => {
     expect(typeof user.update.mock.calls[0][0].data.updatedAt).toBe('bigint');
     user.update.mockRejectedValueOnce(knownError('P2025'));
     expect(await service.updateDisplayName('id', 'x')).toMatchObject({ code: 'USER_NOT_FOUND' });
+  });
+
+  it('marks a user verified, and online / offline', async () => {
+    const { user, service } = setup();
+    user.update.mockImplementationOnce(async ({ data }) => row(data));
+    const verified = await service.markVerified('id');
+    expect(verified.data).toMatchObject({ isVerified: true });
+    expect(verified.data.verifiedAt).not.toBeNull();
+
+    user.update.mockImplementationOnce(async ({ data }) => row(data));
+    const online = await service.setOnline('id', true);
+    expect(online.data.isActive).toBe(true);
+    expect(user.update.mock.calls[1][0].data.lastLogin).toEqual(expect.any(BigInt));
+    user.update.mockImplementationOnce(async ({ data }) => row(data));
+    await service.setOnline('id', false);
+    expect(user.update.mock.calls[2][0].data).not.toHaveProperty('lastLogin');
+    user.update.mockRejectedValueOnce(knownError('P2025'));
+    expect(await service.setOnline('id', true)).toMatchObject({ code: 'USER_NOT_FOUND' });
   });
 });

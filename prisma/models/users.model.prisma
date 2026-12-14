@@ -3,8 +3,21 @@ model User {
   username    String @unique @db.VarChar(30)
   displayName String @db.VarChar(50)
 
-  createdAt   BigInt
-  updatedAt   BigInt
-  lastLogin   BigInt?
+  createdAt BigInt
+  updatedAt BigInt
+  lastLogin BigInt?
+
+  // true while the user is online (set by the realtime connection, see UserService.setOnline)
   isActive Boolean @default(false)
+
+  // true once the user has proved they own their phone number (reverse OTP: they send us an SMS)
+  isVerified Boolean @default(false)
+  verifiedAt BigInt?
+
+  // One-time, short-lived secret returned at sign-up; it lets the new user's first phone register its keys.
+  // Only a hash is stored.
+  registrationTokenHash      String? @db.VarChar(64)
+  registrationTokenExpiresAt BigInt?
+
+  devices Device[]
 }

@@ -1,0 +1,35 @@
+enum DeviceKind {
+  PHONE
+  DESKTOP
+}
+
+// One row per device that holds end-to-end keys: the user's phone, and desktops the phone has linked.
+model Device {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  kind DeviceKind
+  name String     @db.VarChar(50)
+
+  // The public key bundle the apps publish (see shared/e2ee.ts). signPub is also the device's id in the apps.
+  signPub   String @unique @db.VarChar(44)
+  boxPub    String @db.VarChar(44)
+  prekeyId  String @db.VarChar(32)
+  prekeyPub String @db.VarChar(44)
+  bundleSig String @db.VarChar(88)
+  // Hash of the owner's phone number as computed by the apps; checked against the verified number later.
+  phoneId   String @db.VarChar(44)
+
+  // For a desktop: the phone that authorised the link. Revoking the phone revokes its desktops.
+  linkedPhoneId String? @db.Uuid
+  linkedPhone   Device? @relation("DeviceLink", fields: [linkedPhoneId], references: [id])
+  linkedDesktops Device[] @relation("DeviceLink")
+
+  createdAt  BigInt
+  lastSeenAt BigInt?
+  revokedAt  BigInt?
+
+  @@index([userId])
+  @@index([linkedPhoneId])
+}
