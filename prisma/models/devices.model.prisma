@@ -26,6 +26,10 @@ model Device {
   linkedPhone   Device? @relation("DeviceLink", fields: [linkedPhoneId], references: [id])
   linkedDesktops Device[] @relation("DeviceLink")
 
+  sentEnvelopes     Envelope[] @relation("EnvelopeSender")
+  receivedEnvelopes Envelope[] @relation("EnvelopeRecipient")
+  media             Media[]
+
   createdAt  BigInt
   lastSeenAt BigInt?
   revokedAt  BigInt?

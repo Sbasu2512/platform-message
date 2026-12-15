@@ -1,0 +1,40 @@
+// A sealed message waiting for one recipient device. Deleted when the device acknowledges it, or when it expires.
+// The server never sees the plaintext: `envelope` is opaque ciphertext made by the sender's app.
+model Envelope {
+  id String @id @default(uuid()) @db.Uuid
+
+  // The sender's own id for the message (idempotency key together with the sender and recipient devices).
+  clientId String @db.VarChar(64)
+
+  senderDeviceId    String @db.Uuid
+  sender            Device @relation("EnvelopeSender", fields: [senderDeviceId], references: [id], onDelete: Cascade)
+  recipientDeviceId String @db.Uuid
+  recipient         Device @relation("EnvelopeRecipient", fields: [recipientDeviceId], references: [id], onDelete: Cascade)
+
+  envelope String
+  mediaIds String[] @default([]) @db.Uuid
+
+  createdAt BigInt
+  expiresAt BigInt
+
+  @@unique([senderDeviceId, clientId, recipientDeviceId])
+  @@index([recipientDeviceId, createdAt])
+  @@index([expiresAt])
+}
+
+// An encrypted picture/video/file uploaded by a device. The bytes live in MEDIA_DIR; only metadata is stored here.
+model Media {
+  id            String @id @default(uuid()) @db.Uuid
+  ownerDeviceId String @db.Uuid
+  owner         Device @relation(fields: [ownerDeviceId], references: [id], onDelete: Cascade)
+
+  size   Int
+  sha256 String @db.VarChar(64)
+
+  createdAt BigInt
+  // An upload nobody references expires after an hour; once referenced it lives as long as its envelopes.
+  expiresAt  BigInt
+  referenced Boolean @default(false)
+
+  @@index([expiresAt])
+}
